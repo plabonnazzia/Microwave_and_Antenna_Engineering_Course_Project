@@ -1,0 +1,10 @@
+[project]
+name = "microstrip-antenna-engineering"
+version = "1.1.0"
+description = "Parameterized CST antenna geometry and exported S11 analysis tools"
+requires-python = ">=3.9"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+report = ["reportlab>=4,<5"]

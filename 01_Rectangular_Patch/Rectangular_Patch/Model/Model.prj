@@ -1,0 +1,21 @@
+[Version]
+2
+[ProjectVersion]
+'# MWS Version: Version 2019.0 - Sep 20 2018 - ACIS 28.0.2 -
+[Author]
+nazia
+[Mesh Cells]
+8,364,720
+[Mesh Type]
+Hexahedral
+[Last Problem Type]
+High Frequency
+[Last Solver Type]
+HF Time Domain
+[Last Solver Type Abb]
+t
+[Results]
+Unavailable
+[Modeler Unique ID]
+5:rectangular_patch.cst?85153b21d30c481627335c9b6063d9e8?4971:numberofparameters=15:port=1>mode=1>zre=0>zim=0:::fmax?fmin?f0?feedinsetport?margintop?marginx?sigmacu?tand?epsr?tcu?h?lf?wf?lp?wp
+[Comment]

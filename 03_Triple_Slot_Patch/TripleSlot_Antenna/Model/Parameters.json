@@ -1,0 +1,105 @@
+{
+    "parameters": [
+        {
+            "expr": "110",
+            "name": "Wp",
+            "value": "110"
+        },
+        {
+            "expr": "95",
+            "name": "Lp",
+            "value": "95"
+        },
+        {
+            "expr": "3",
+            "name": "Wf",
+            "value": "3"
+        },
+        {
+            "expr": "40",
+            "name": "Lf",
+            "value": "40"
+        },
+        {
+            "expr": "2",
+            "name": "Ws",
+            "value": "2"
+        },
+        {
+            "expr": "1.6",
+            "name": "h",
+            "value": "1.6"
+        },
+        {
+            "expr": "0.035",
+            "name": "tCu",
+            "value": "0.035"
+        },
+        {
+            "expr": "4.4",
+            "name": "epsR",
+            "value": "4.4"
+        },
+        {
+            "expr": "0.02",
+            "name": "tanD",
+            "value": "0.02"
+        },
+        {
+            "expr": "5.8e+07",
+            "name": "sigmaCu",
+            "value": "5.8e+07"
+        },
+        {
+            "expr": "15",
+            "name": "marginX",
+            "value": "15"
+        },
+        {
+            "expr": "30",
+            "name": "marginTop",
+            "value": "30"
+        },
+        {
+            "expr": "1",
+            "name": "feedInsetPort",
+            "value": "1"
+        },
+        {
+            "expr": "0.9",
+            "name": "f0",
+            "value": "0.9"
+        },
+        {
+            "expr": "0.75",
+            "name": "fmin",
+            "value": "0.75"
+        },
+        {
+            "expr": "1.15",
+            "name": "fmax",
+            "value": "1.15"
+        },
+        {
+            "expr": "4",
+            "name": "g",
+            "value": "4"
+        },
+        {
+            "expr": "76.5",
+            "name": "L",
+            "value": "76.5"
+        },
+        {
+            "expr": "83",
+            "name": "Lout",
+            "value": "83"
+        },
+        {
+            "expr": "6",
+            "name": "slotY",
+            "value": "6"
+        }
+    ],
+    "version": 1
+}

@@ -1,0 +1,16 @@
+parameter,value,unit
+Wp,101.36,mm
+Lp,79.216,mm
+Wf,3,mm
+Lf,30,mm
+h,1.6,mm
+tCu,0.035,mm
+epsR,4.4,dimensionless
+tanD,0.02,dimensionless
+sigmaCu,58000000.0,S/m
+marginX,15,mm
+marginTop,15,mm
+feedInsetPort,1,mm
+f0,0.9,GHz
+fmin,0.75,GHz
+fmax,1.15,GHz

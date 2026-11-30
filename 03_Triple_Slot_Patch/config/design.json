@@ -1,0 +1,34 @@
+{
+  "name": "Triple-Slot Microstrip Patch",
+  "topology": "triple_slot",
+  "target_status": "CAD model and simulation setup; numerical evaluation is the next project phase.",
+  "parameters": {
+    "Wp": 110,
+    "Lp": 95,
+    "Wf": 3,
+    "Lf": 40,
+    "Ws": 2,
+    "h": 1.6,
+    "tCu": 0.035,
+    "epsR": 4.4,
+    "tanD": 0.02,
+    "sigmaCu": 58000000.0,
+    "marginX": 15,
+    "marginTop": 30,
+    "feedInsetPort": 1,
+    "f0": 0.9,
+    "fmin": 0.75,
+    "fmax": 1.15,
+    "g": 4,
+    "L": 76.5,
+    "Lout": 83,
+    "slotY": 6
+  },
+  "farfield_monitors_ghz": [
+    0.9,
+    0.905,
+    0.94,
+    1.04,
+    1.1
+  ]
+}

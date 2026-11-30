@@ -1,0 +1,21 @@
+[Version]
+2
+[ProjectVersion]
+'# MWS Version: Version 2019.0 - Sep 20 2018 - ACIS 28.0.2 -
+[Author]
+nazia
+[Mesh Cells]
+
+[Mesh Type]
+Hexahedral
+[Last Problem Type]
+High Frequency
+[Last Solver Type]
+HF Time Domain
+[Last Solver Type Abb]
+t
+[Results]
+Unavailable
+[Modeler Unique ID]
+5:tripleslot_antenna.cst?047a70bfb85bb48bb61dc561d3c30f21?6578:numberofparameters=20:port=1>mode=1>zre=0>zim=0:::sloty?lout?l?g?fmax?fmin?f0?feedinsetport?margintop?marginx?sigmacu?tand?epsr?tcu?h?ws?lf?wf?lp?wp
+[Comment]

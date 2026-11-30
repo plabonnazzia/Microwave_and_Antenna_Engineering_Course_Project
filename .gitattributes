@@ -1,0 +1,3 @@
+# Preserve release checksums and native companion bytes across operating systems.
+# Source files use LF; no automatic newline rewriting is requested.
+* -text

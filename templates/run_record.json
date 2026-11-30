@@ -1,0 +1,31 @@
+{
+  "run_id": null,
+  "project": null,
+  "status": "not_run",
+  "cst_version": "2019",
+  "native_model_file": null,
+  "parameters": {},
+  "feed_type": "50-ohm discrete",
+  "feed_reference_note": "source at y=-Lf+1; 1 mm feed tail",
+  "mesh": {
+    "cells": null,
+    "nx": null,
+    "ny": null,
+    "nz": null,
+    "local_refinement": null,
+    "adaptive_enabled": null
+  },
+  "solver": {
+    "frequency_range_ghz": [
+      0.75,
+      1.15
+    ],
+    "stopping_criterion_db": null,
+    "completed": false
+  },
+  "warnings": [],
+  "raw_s11_file": null,
+  "material_model": null,
+  "convergence_evidence": null,
+  "notes": null
+}

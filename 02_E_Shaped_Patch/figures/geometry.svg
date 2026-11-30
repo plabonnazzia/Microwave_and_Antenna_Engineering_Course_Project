@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="740" viewBox="0 0 1100 740">
+<rect width="1100" height="740" fill="#f5f7fb"/>
+<rect width="1100" height="105" fill="#142b43"/>
+<g font-family="Arial,sans-serif">
+<text x="38" y="45" font-size="25" font-weight="bold" fill="white">E-Shaped Microstrip Patch</text>
+<text x="38" y="77" font-size="15" fill="#c8d9eb">Geometry definition · top view · dimensions in mm · nominal target 0.9 GHz</text>
+<rect x="85.000" y="205.666" width="380.000" height="359.334" fill="#248373" stroke="#145b52"/>
+<rect x="128.392" y="249.058" width="293.216" height="229.157" fill="#d79b40" stroke="none"/>
+<rect x="270.661" y="478.216" width="8.678" height="86.784" fill="#d79b40" stroke="none"/>
+<rect x="221.792" y="249.058" width="8.678" height="126.037" fill="#248373" stroke="none"/>
+<rect x="319.530" y="249.058" width="8.678" height="126.037" fill="#248373" stroke="none"/>
+<path d="M128.39,242.06 V235.06 H421.61 V242.06" fill="none" stroke="#344b61"/>
+<text x="275" y="227.06" text-anchor="middle" font-size="14" fill="#233d57">Wp = 101.36</text>
+<circle cx="275" cy="562.11" r="4" fill="#d62f42"/>
+<text x="550" y="155" font-size="21" font-weight="bold" fill="#142b43">DESIGN PARAMETERS</text>
+<text x="550" y="190" font-size="15" fill="#344b61">Patch: 101.36 × 79.216</text>
+<text x="550" y="219" font-size="15" fill="#344b61">Board: 131.36 × 124.216</text>
+<text x="550" y="248" font-size="15" fill="#344b61">Feed width / exposed length: 3 / 30</text>
+<text x="550" y="277" font-size="15" fill="#344b61">FR-4: εr = 4.4, tanδ = 0.02</text>
+<text x="550" y="306" font-size="15" fill="#344b61">Substrate / copper thickness: 1.6 / 0.035</text>
+<text x="550" y="335" font-size="15" fill="#344b61">Ground: continuous bottom copper</text>
+<text x="550" y="364" font-size="15" fill="#344b61">Feed: 50 Ω discrete port (idealized)</text>
+<text x="550" y="393" font-size="15" fill="#344b61">Open slots: width 3, length 43.569</text>
+<text x="550" y="422" font-size="15" fill="#344b61">Slot centers: x = ±Wp/6; open at +y edge</text>
+<path d="M38 635 H1062" stroke="#c9d6e3"/>
+<text x="38" y="661" font-size="12" font-weight="bold" fill="#344b61">GEOMETRY OVERVIEW · DIMENSIONS IN mm</text>
+<text x="38" y="684" font-size="12" fill="#52677c">Coordinate system, materials and feed configuration: see project documentation.</text>
+</g></svg>

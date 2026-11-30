@@ -1,0 +1,239 @@
+' Triple-Slot Microstrip Patch
+' CST construction macro; mm / GHz.
+' Run once in a NEW EMPTY high-frequency 3D project.
+' Geometry and feed definitions: see project README and technical notes.
+Option Explicit
+
+Sub Main()
+ Dim hst As String
+ If MsgBox("Build this design in the current EMPTY project?", vbOKCancel) <> vbOK Then Exit Sub
+ StoreParameter "Wp", "110"
+ StoreParameter "Lp", "95"
+ StoreParameter "Wf", "3"
+ StoreParameter "Lf", "40"
+ StoreParameter "Ws", "2"
+ StoreParameter "h", "1.6"
+ StoreParameter "tCu", "0.035"
+ StoreParameter "epsR", "4.4"
+ StoreParameter "tanD", "0.02"
+ StoreParameter "sigmaCu", "5.8e+07"
+ StoreParameter "marginX", "15"
+ StoreParameter "marginTop", "30"
+ StoreParameter "feedInsetPort", "1"
+ StoreParameter "f0", "0.9"
+ StoreParameter "fmin", "0.75"
+ StoreParameter "fmax", "1.15"
+ StoreParameter "g", "4"
+ StoreParameter "L", "83.65"
+ StoreParameter "Lout", "83"
+ StoreParameter "slotY", "6"
+
+ hst = "With Units"
+ hst = hst & vbCrLf & " .Geometry ""mm"""
+ hst = hst & vbCrLf & " .Frequency ""GHz"""
+ hst = hst & vbCrLf & " .Time ""ns"""
+ hst = hst & vbCrLf & "End With"
+ hst = hst & vbCrLf & "ChangeSolverType ""HF Time Domain"""
+ hst = hst & vbCrLf & "With Solver"
+ hst = hst & vbCrLf & " .FrequencyRange ""fmin"", ""fmax"""
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Units and time-domain solver", hst
+
+ hst = "With Material"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""FR4_Model"""
+ hst = hst & vbCrLf & " .Type ""Normal"""
+ hst = hst & vbCrLf & " .Epsilon ""epsR"""
+ hst = hst & vbCrLf & " .Mue ""1"""
+ hst = hst & vbCrLf & " .TanD ""tanD"""
+ hst = hst & vbCrLf & " .TanDFreq ""f0"""
+ hst = hst & vbCrLf & " .TanDGiven ""True"""
+ hst = hst & vbCrLf & " .TanDModel ""ConstTanD"""
+ hst = hst & vbCrLf & " .Colour ""0.12"", ""0.48"", ""0.39"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "FR4 dielectric", hst
+
+ hst = "With Material"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""Copper_Model"""
+ hst = hst & vbCrLf & " .Type ""Normal"""
+ hst = hst & vbCrLf & " .Epsilon ""1"""
+ hst = hst & vbCrLf & " .Mue ""1"""
+ hst = hst & vbCrLf & " .Kappa ""sigmaCu"""
+ hst = hst & vbCrLf & " .Colour ""0.85"", ""0.57"", ""0.23"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Copper conductor", hst
+
+ hst = "With Brick"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""Substrate"""
+ hst = hst & vbCrLf & " .Component ""Antenna"""
+ hst = hst & vbCrLf & " .Material ""FR4_Model"""
+ hst = hst & vbCrLf & " .Xrange ""-Wp/2-marginX"", ""Wp/2+marginX"""
+ hst = hst & vbCrLf & " .Yrange ""-Lf"", ""Lp+marginTop"""
+ hst = hst & vbCrLf & " .Zrange ""0"", ""h"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Substrate", hst
+
+ hst = "With Brick"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""Ground"""
+ hst = hst & vbCrLf & " .Component ""Antenna"""
+ hst = hst & vbCrLf & " .Material ""Copper_Model"""
+ hst = hst & vbCrLf & " .Xrange ""-Wp/2-marginX"", ""Wp/2+marginX"""
+ hst = hst & vbCrLf & " .Yrange ""-Lf"", ""Lp+marginTop"""
+ hst = hst & vbCrLf & " .Zrange ""-tCu"", ""0"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Full ground plane", hst
+
+ hst = "With Brick"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""Patch"""
+ hst = hst & vbCrLf & " .Component ""Antenna"""
+ hst = hst & vbCrLf & " .Material ""Copper_Model"""
+ hst = hst & vbCrLf & " .Xrange ""-Wp/2"", ""Wp/2"""
+ hst = hst & vbCrLf & " .Yrange ""0"", ""Lp"""
+ hst = hst & vbCrLf & " .Zrange ""h"", ""h+tCu"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Radiating patch", hst
+
+ hst = "With Brick"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""Feed"""
+ hst = hst & vbCrLf & " .Component ""Antenna"""
+ hst = hst & vbCrLf & " .Material ""Copper_Model"""
+ hst = hst & vbCrLf & " .Xrange ""-Wf/2"", ""Wf/2"""
+ hst = hst & vbCrLf & " .Yrange ""-Lf"", ""1"""
+ hst = hst & vbCrLf & " .Zrange ""h"", ""h+tCu"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ hst = hst & vbCrLf & "Solid.Add ""Antenna:Patch"", ""Antenna:Feed"""
+ AddToHistory "Connected feed", hst
+
+ hst = "With Brick"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""LeftSlot"""
+ hst = hst & vbCrLf & " .Component ""Antenna"""
+ hst = hst & vbCrLf & " .Material ""Vacuum"""
+ hst = hst & vbCrLf & " .Xrange ""-g-1.5*Ws"", ""-g-0.5*Ws"""
+ hst = hst & vbCrLf & " .Yrange ""slotY"", ""slotY+Lout"""
+ hst = hst & vbCrLf & " .Zrange ""h-tCu"", ""h+2*tCu"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ hst = hst & vbCrLf & "Solid.Subtract ""Antenna:Patch"", ""Antenna:LeftSlot"""
+ AddToHistory "LeftSlot", hst
+
+ hst = "With Brick"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""CenterSlot"""
+ hst = hst & vbCrLf & " .Component ""Antenna"""
+ hst = hst & vbCrLf & " .Material ""Vacuum"""
+ hst = hst & vbCrLf & " .Xrange ""-Ws/2"", ""Ws/2"""
+ hst = hst & vbCrLf & " .Yrange ""slotY"", ""slotY+L"""
+ hst = hst & vbCrLf & " .Zrange ""h-tCu"", ""h+2*tCu"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ hst = hst & vbCrLf & "Solid.Subtract ""Antenna:Patch"", ""Antenna:CenterSlot"""
+ AddToHistory "CenterSlot", hst
+
+ hst = "With Brick"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""RightSlot"""
+ hst = hst & vbCrLf & " .Component ""Antenna"""
+ hst = hst & vbCrLf & " .Material ""Vacuum"""
+ hst = hst & vbCrLf & " .Xrange ""g+0.5*Ws"", ""g+1.5*Ws"""
+ hst = hst & vbCrLf & " .Yrange ""slotY"", ""slotY+Lout"""
+ hst = hst & vbCrLf & " .Zrange ""h-tCu"", ""h+2*tCu"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ hst = hst & vbCrLf & "Solid.Subtract ""Antenna:Patch"", ""Antenna:RightSlot"""
+ AddToHistory "RightSlot", hst
+
+ hst = "With Boundary"
+ hst = hst & vbCrLf & " .Xmin ""expanded open"""
+ hst = hst & vbCrLf & " .Xmax ""expanded open"""
+ hst = hst & vbCrLf & " .Ymin ""expanded open"""
+ hst = hst & vbCrLf & " .Ymax ""expanded open"""
+ hst = hst & vbCrLf & " .Zmin ""expanded open"""
+ hst = hst & vbCrLf & " .Zmax ""expanded open"""
+ hst = hst & vbCrLf & " .Xsymmetry ""none"""
+ hst = hst & vbCrLf & " .Ysymmetry ""none"""
+ hst = hst & vbCrLf & " .Zsymmetry ""none"""
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Radiation boundary", hst
+
+ hst = "With DiscretePort"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .PortNumber ""1"""
+ hst = hst & vbCrLf & " .Type ""SParameter"""
+ hst = hst & vbCrLf & " .Impedance ""50"""
+ hst = hst & vbCrLf & " .Voltage ""1"""
+ hst = hst & vbCrLf & " .Current ""1"""
+ hst = hst & vbCrLf & " .SetP1 ""False"", ""0"", ""-Lf+feedInsetPort"", ""0"""
+ hst = hst & vbCrLf & " .SetP2 ""False"", ""0"", ""-Lf+feedInsetPort"", ""h"""
+ hst = hst & vbCrLf & " .LocalCoordinates ""False"""
+ hst = hst & vbCrLf & " .Radius ""0"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Discrete feed - verify contacts before solving", hst
+
+ hst = "With Monitor"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""farfield (f=0.9)"""
+ hst = hst & vbCrLf & " .Domain ""Frequency"""
+ hst = hst & vbCrLf & " .FieldType ""Farfield"""
+ hst = hst & vbCrLf & " .Frequency ""0.9"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Farfield 0.9 GHz", hst
+
+ hst = "With Monitor"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""farfield (f=0.905)"""
+ hst = hst & vbCrLf & " .Domain ""Frequency"""
+ hst = hst & vbCrLf & " .FieldType ""Farfield"""
+ hst = hst & vbCrLf & " .Frequency ""0.905"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Farfield 0.905 GHz", hst
+
+ hst = "With Monitor"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""farfield (f=0.94)"""
+ hst = hst & vbCrLf & " .Domain ""Frequency"""
+ hst = hst & vbCrLf & " .FieldType ""Farfield"""
+ hst = hst & vbCrLf & " .Frequency ""0.94"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Farfield 0.94 GHz", hst
+
+ hst = "With Monitor"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""farfield (f=1.04)"""
+ hst = hst & vbCrLf & " .Domain ""Frequency"""
+ hst = hst & vbCrLf & " .FieldType ""Farfield"""
+ hst = hst & vbCrLf & " .Frequency ""1.04"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Farfield 1.04 GHz", hst
+
+ hst = "With Monitor"
+ hst = hst & vbCrLf & " .Reset"
+ hst = hst & vbCrLf & " .Name ""farfield (f=1.1)"""
+ hst = hst & vbCrLf & " .Domain ""Frequency"""
+ hst = hst & vbCrLf & " .FieldType ""Farfield"""
+ hst = hst & vbCrLf & " .Frequency ""1.1"""
+ hst = hst & vbCrLf & " .Create"
+ hst = hst & vbCrLf & "End With"
+ AddToHistory "Farfield 1.1 GHz", hst
+
+ hst = "Plot.ZoomToStructure"
+ AddToHistory "Fit model view", hst
+
+ MsgBox "Construction complete. Inspect port contacts and mesh before simulation.", vbInformation
+End Sub

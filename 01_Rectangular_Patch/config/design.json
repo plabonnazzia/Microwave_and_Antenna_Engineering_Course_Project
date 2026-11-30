@@ -1,0 +1,25 @@
+{
+  "name": "Rectangular Microstrip Patch",
+  "topology": "rectangular",
+  "target_status": "CAD model and simulation setup; numerical evaluation is the next project phase.",
+  "parameters": {
+    "Wp": 101.36,
+    "Lp": 79.216,
+    "Wf": 3,
+    "Lf": 30,
+    "h": 1.6,
+    "tCu": 0.035,
+    "epsR": 4.4,
+    "tanD": 0.02,
+    "sigmaCu": 58000000.0,
+    "marginX": 15,
+    "marginTop": 15,
+    "feedInsetPort": 1,
+    "f0": 0.9,
+    "fmin": 0.75,
+    "fmax": 1.15
+  },
+  "farfield_monitors_ghz": [
+    0.9
+  ]
+}

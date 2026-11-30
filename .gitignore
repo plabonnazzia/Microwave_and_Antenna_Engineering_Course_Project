@@ -1,0 +1,18 @@
+# Python and editors
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+*.swp
+# Credentials and installers
+.env
+license.dat
+# Updater packages are not project source
+/Antenna_Presentation_Update/
+/ANTENNA_PRESENTATION_UPDATE/
+# Native CST projects AND their complete companion trees are intentionally
+# retained in this archive, including existing Model, Result and Temp files.
+# Keep each saved snapshot stable; review large/new solver data before staging.
+# Temporary checksum lists produced by the release command
+/releases/SHA256SUMS.tmp

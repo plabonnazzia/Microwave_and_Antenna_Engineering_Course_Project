@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="740" viewBox="0 0 1100 740">
+<rect width="1100" height="740" fill="#f5f7fb"/>
+<rect width="1100" height="105" fill="#142b43"/>
+<g font-family="Arial,sans-serif">
+<text x="38" y="45" font-size="25" font-weight="bold" fill="white">Triple-Slot Microstrip Patch</text>
+<text x="38" y="77" font-size="15" fill="#c8d9eb">Geometry definition · top view · dimensions in mm · nominal target 0.9 GHz</text>
+<rect x="96.818" y="145.000" width="356.364" height="420.000" fill="#248373" stroke="#145b52"/>
+<rect x="135.000" y="221.364" width="280.000" height="241.818" fill="#d79b40" stroke="none"/>
+<rect x="271.182" y="463.182" width="7.636" height="101.818" fill="#d79b40" stroke="none"/>
+<rect x="257.182" y="236.636" width="5.091" height="211.273" fill="#248373" stroke="none"/>
+<rect x="272.455" y="253.182" width="5.091" height="194.727" fill="#248373" stroke="none"/>
+<rect x="287.727" y="236.636" width="5.091" height="211.273" fill="#248373" stroke="none"/>
+<path d="M135.00,214.36 V207.36 H415.00 V214.36" fill="none" stroke="#344b61"/>
+<text x="275" y="199.36" text-anchor="middle" font-size="14" fill="#233d57">Wp = 110</text>
+<circle cx="275" cy="562.45" r="4" fill="#d62f42"/>
+<text x="550" y="155" font-size="21" font-weight="bold" fill="#142b43">DESIGN PARAMETERS</text>
+<text x="550" y="190" font-size="15" fill="#344b61">Patch: 110 × 95</text>
+<text x="550" y="219" font-size="15" fill="#344b61">Board: 140 × 165</text>
+<text x="550" y="248" font-size="15" fill="#344b61">Feed width / exposed length: 3 / 40</text>
+<text x="550" y="277" font-size="15" fill="#344b61">FR-4: εr = 4.4, tanδ = 0.02</text>
+<text x="550" y="306" font-size="15" fill="#344b61">Substrate / copper thickness: 1.6 / 0.035</text>
+<text x="550" y="335" font-size="15" fill="#344b61">Ground: continuous bottom copper</text>
+<text x="550" y="364" font-size="15" fill="#344b61">Feed: 50 Ω discrete port (idealized)</text>
+<text x="550" y="393" font-size="15" fill="#344b61">Center slot: 76.5; outer slots: 83</text>
+<text x="550" y="422" font-size="15" fill="#344b61">Slot width: 2; edge gap: 4</text>
+<text x="550" y="451" font-size="15" fill="#344b61">Slot lower endpoints: y = 6</text>
+<path d="M38 635 H1062" stroke="#c9d6e3"/>
+<text x="38" y="661" font-size="12" font-weight="bold" fill="#344b61">GEOMETRY OVERVIEW · DIMENSIONS IN mm</text>
+<text x="38" y="684" font-size="12" fill="#52677c">Coordinate system, materials and feed configuration: see project documentation.</text>
+</g></svg>
